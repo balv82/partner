@@ -1,0 +1,56 @@
+{
+	{$CADDY_GLOBAL_OPTIONS}
+
+	frankenphp {
+		{$FRANKENPHP_CONFIG}
+	}
+}
+
+{$CADDY_EXTRA_CONFIG}
+
+{$SERVER_NAME:localhost} {
+	log
+
+	# Add trailing slash for directory requests
+	@canonicalPath {
+		file {
+			try_files {path}/index.php
+		}
+		not path */
+	}
+	redir @canonicalPath {uri}/ 308
+
+	# Add index.php to request path for pretty URLs, if a file cannot be found
+	@indexPhp file {
+		try_files {path} {path}/index.php index.php
+		split_path .php
+	}
+	rewrite @indexPhp {http.matchers.file.relative}
+
+	# Handle .php files with FrankenPHP
+	@php path *.php
+	php @php
+	encode zstd br gzip
+	file_server
+
+	# Security headers
+	header {
+		# Disable FLoC tracking
+		Permissions-Policy interest-cohort=()
+
+		# Disable clients from sniffing the media type
+		X-Content-Type-Options nosniff
+
+		# Clickjacking protection
+		X-Frame-Options DENY
+
+		# Keep referrer data off of HTTP connections
+		Referrer-Policy no-referrer-when-downgrade
+
+		# HTTP Strict Transport Security (HSTS)
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+		# CSP
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https: wss:; object-src 'none'; base-uri 'self'"
+	}
+}

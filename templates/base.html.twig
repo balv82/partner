@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{% block title %}Partner - SecureMind{% endblock %}</title>
+        <link rel="icon" href="{{ asset('build/images/smlogo_normal.svg') }}">
+        
+        {% block meta %}{% endblock %}
+        
+        {% block stylesheets %}
+            {{ importmap() }}
+        {% endblock %}
+    </head>
+    <body class="bg-light">
+        <div class="app-container">
+            {% if app.user %}
+                {% include '_navbar.html.twig' %}
+            {% endif %}
+            
+            <main class="main-content">
+                {% block body %}{% endblock %}
+            </main>
+            
+            {% if app.user %}
+                {% include '_footer.html.twig' %}
+            {% endif %}
+        </div>
+
+        {% block javascripts %}
+        {% endblock %}
+    </body>
+</html>

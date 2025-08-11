@@ -1,0 +1,147 @@
+/* Bootstrap CSS will be loaded via importmap */
+@import "bootstrap";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+/* Custom app styles */
+:root {
+    --sm-primary: #1f2937;
+    --sm-secondary: #6b7280;
+    --sm-success: #10b981;
+    --sm-info: #3b82f6;
+    --sm-warning: #f59e0b;
+    --sm-danger: #ef4444;
+    --sm-light: #f8fafc;
+    --sm-dark: #1f2937;
+}
+
+body {
+    background-color: var(--bs-light);
+    min-height: 100vh;
+}
+
+.app-container {
+    position: relative;
+    min-height: 100vh;
+    background: var(--bs-light);
+}
+
+.app-container .main-content {
+    padding-top: 76px; /* Account for fixed navbar */
+    padding-bottom: 60px; /* Account for footer */
+    min-height: 100vh;
+}
+
+.navbar-brand img {
+    height: 30px;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 0, 0, 0.075);
+}
+
+.btn-group .btn-check:checked + .btn {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+    color: white;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.card-header {
+    background-color: white;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+    font-weight: 600;
+}
+
+/* Loading animation */
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(0, 0, 0, 0.1);
+    border-radius: 50%;
+    border-top-color: var(--bs-primary);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .navbar-nav {
+        text-align: center;
+    }
+    
+    .card-body {
+        padding: 1rem 0.5rem;
+    }
+    
+    .table-responsive {
+        font-size: 0.875rem;
+    }
+    
+    .btn-group {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .btn-group .btn {
+        border-radius: 0.375rem !important;
+        margin-bottom: 0.25rem;
+    }
+}
+
+/* Status badges */
+.status-badge {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+}
+
+.status-draft { background-color: #6c757d; }
+.status-awaiting { background-color: #ffc107; }
+.status-quoted { background-color: #17a2b8; }
+.status-ready { background-color: #28a745; }
+.status-started { background-color: #007bff; }
+.status-finished { background-color: #6f42c1; }
+.status-archived { background-color: #6c757d; }
+.status-cancelled { background-color: #dc3545; }
+
+/* Table improvements */
+.table td {
+    vertical-align: middle;
+}
+
+.table .text-ellipsis {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Form improvements */
+.form-control:focus {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+/* Highlight search terms */
+.search-highlight {
+    background-color: #fff3cd;
+    color: #856404;
+    padding: 0.125rem 0.25rem;
+    border-radius: 0.25rem;
+}
+
+/* Turbo progress bar */
+.turbo-progress-bar {
+    height: 3px;
+    background-color: var(--bs-primary);
+}

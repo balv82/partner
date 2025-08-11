@@ -1,0 +1,122 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des demandes - {{ parent() }}{% endblock %}
+
+{% block body %}
+<div class="container pt-4">
+    <div class="card shadow-sm" data-controller="request-list" data-request-list-requests-value="{{ requests|json_encode|e('html_attr') }}">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Liste des demandes</h5>
+            <a href="{{ path('request_new') }}" class="btn btn-primary btn-sm">
+                <i class="bi bi-plus-circle me-1"></i>Nouvelle demande
+            </a>
+        </div>
+        
+        <div class="card-body">
+            <!-- Search and Filters -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <input 
+                        type="text" 
+                        class="form-control" 
+                        placeholder="Recherche..." 
+                        data-request-list-target="searchInput"
+                        data-action="input->request-list#search"
+                    >
+                </div>
+                <div class="col-md-8">
+                    <div class="btn-group btn-group-sm flex-wrap" role="group" data-request-list-target="statusFilters">
+                        <input type="checkbox" class="btn-check" id="status-draft" data-status="0" checked data-action="change->request-list#filterByStatus">
+                        <label class="btn btn-outline-secondary" for="status-draft">Brouillon</label>
+                        
+                        <input type="checkbox" class="btn-check" id="status-awaiting" data-status="1" checked data-action="change->request-list#filterByStatus">
+                        <label class="btn btn-outline-secondary" for="status-awaiting">En attente</label>
+                        
+                        <input type="checkbox" class="btn-check" id="status-quoted" data-status="2" checked data-action="change->request-list#filterByStatus">
+                        <label class="btn btn-outline-secondary" for="status-quoted">Devis effecté</label>
+                        
+                        <input type="checkbox" class="btn-check" id="status-ready" data-status="3" checked data-action="change->request-list#filterByStatus">
+                        <label class="btn btn-outline-secondary" for="status-ready">Prêt</label>
+                        
+                        <input type="checkbox" class="btn-check" id="status-started" data-status="4" checked data-action="change->request-list#filterByStatus">
+                        <label class="btn btn-outline-secondary" for="status-started">Commencé</label>
+                        
+                        <input type="checkbox" class="btn-check" id="status-finished" data-status="5" checked data-action="change->request-list#filterByStatus">
+                        <label class="btn btn-outline-secondary" for="status-finished">Terminé</label>
+                        
+                        <input type="checkbox" class="btn-check" id="status-archived" data-status="6" data-action="change->request-list#filterByStatus">
+                        <label class="btn btn-outline-secondary" for="status-archived">Archivé</label>
+                        
+                        <input type="checkbox" class="btn-check" id="status-cancelled" data-status="7" data-action="change->request-list#filterByStatus">
+                        <label class="btn btn-outline-secondary" for="status-cancelled">Annulé</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Results Table -->
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th style="width: 7%" data-action="click->request-list#sort" data-field="tnr" class="sortable">
+                                Ticket <i class="bi bi-arrow-down-up"></i>
+                            </th>
+                            <th data-action="click->request-list#sort" data-field="title" class="sortable">
+                                Titre <i class="bi bi-arrow-down-up"></i>
+                            </th>
+                            <th style="width: 15%" data-action="click->request-list#sort" data-field="customer" class="sortable">
+                                Client <i class="bi bi-arrow-down-up"></i>
+                            </th>
+                            <th style="width: 10%" class="text-center">Statut</th>
+                            <th style="width: 15%" data-action="click->request-list#sort" data-field="requestor" class="sortable">
+                                Partenaire <i class="bi bi-arrow-down-up"></i>
+                            </th>
+                            <th style="width: 12%" data-action="click->request-list#sort" data-field="createdBy" class="sortable">
+                                Créé par <i class="bi bi-arrow-down-up"></i>
+                            </th>
+                            <th style="width: 15%" data-action="click->request-list#sort" data-field="createdAt" class="sortable">
+                                Créé le <i class="bi bi-arrow-down-up"></i>
+                            </th>
+                            <th style="width: 60px"></th>
+                        </tr>
+                    </thead>
+                    <tbody data-request-list-target="tableBody">
+                        {% for request in requests %}
+                            <tr data-request-id="{{ request.id }}" style="cursor: pointer" data-action="click->request-list#viewRequest">
+                                <td><code>{{ request.tnr }}</code></td>
+                                <td class="text-ellipsis" title="{{ request.title }}">{{ request.title }}</td>
+                                <td class="text-ellipsis">{{ request.customer.name }}</td>
+                                <td class="text-center">
+                                    <span class="badge status-badge {{ request.statusClass }}">{{ request.statusLabel }}</span>
+                                </td>
+                                <td>{{ request.requestor.company.name }}</td>
+                                <td>{{ request.requestor.displayName|default('N/A') }}</td>
+                                <td>{{ request.createdAt|date('d/m/Y H:i') }}</td>
+                                <td>
+                                    <a href="{{ path('request_show', {id: request.id}) }}" class="btn btn-primary btn-sm">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="8" class="text-center py-4 text-muted">
+                                    Aucune demande trouvée
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Loading indicator -->
+            <div class="d-none" data-request-list-target="loading">
+                <div class="text-center py-4">
+                    <div class="loading-spinner"></div>
+                    <p class="mt-2 text-muted">Chargement...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,170 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Demande {{ request.tnr }} - {{ parent() }}{% endblock %}
+
+{% block body %}
+<div class="container pt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="m-0">Demande <span class="text-danger">{{ request.tnr }}</span></h3>
+        <a href="{{ path('request_index') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>Retour
+        </a>
+    </div>
+    
+    <!-- Action buttons -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div class="btn-toolbar" role="toolbar">
+                    <div class="btn-group me-2" role="group">
+                        <a href="{{ path('request_pdf', {id: request.id}) }}" class="btn btn-outline-danger btn-sm" target="_blank">
+                            <i class="bi bi-file-earmark-pdf me-1"></i>Justificatif
+                        </a>
+                        {% if request.quote %}
+                            <a href="{{ path('request_quote_pdf', {id: request.id}) }}" class="btn btn-outline-danger btn-sm" target="_blank">
+                                <i class="bi bi-file-earmark-pdf me-1"></i>Devis
+                            </a>
+                        {% endif %}
+                        {% if request.invoice %}
+                            <a href="{{ path('request_invoice_pdf', {id: request.id}) }}" class="btn btn-outline-danger btn-sm" target="_blank">
+                                <i class="bi bi-file-earmark-pdf me-1"></i>Facture
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <!-- Workflow buttons -->
+                {% if transitions|length > 0 %}
+                <div class="btn-group" role="group" data-controller="workflow-transitions" data-workflow-transitions-request-id-value="{{ request.id }}">
+                    {% for transition in transitions %}
+                        <button type="button" class="btn btn-sm btn-{{ transition.variant|default('primary') }}" 
+                                data-action="click->workflow-transitions#transition" 
+                                data-transition-name="{{ transition.name }}">
+                            {% if transition.icon %}
+                                <i class="bi bi-{{ transition.icon }} me-1"></i>
+                            {% endif %}
+                            {{ transition.label }}
+                        </button>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <!-- Position table -->
+        <div class="col-12 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Positions</h5>
+                    {% if canAddPosition %}
+                        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addPositionModal">
+                            <i class="bi bi-plus-circle me-1"></i>Ajouter position
+                        </button>
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    {% if request.positions|length > 0 %}
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Produit</th>
+                                        <th>Description</th>
+                                        <th class="text-end">Quantité</th>
+                                        <th class="text-end">Prix unitaire</th>
+                                        <th class="text-end">Total</th>
+                                        {% if canEditPositions %}
+                                            <th width="60"></th>
+                                        {% endif %}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for position in request.positions %}
+                                        <tr>
+                                            <td><strong>{{ position.product.name }}</strong></td>
+                                            <td class="text-ellipsis">{{ position.description }}</td>
+                                            <td class="text-end">{{ position.quantity }}</td>
+                                            <td class="text-end">CHF {{ position.unitPrice|number_format(2, '.', '\'') }}</td>
+                                            <td class="text-end"><strong>CHF {{ position.total|number_format(2, '.', '\'') }}</strong></td>
+                                            {% if canEditPositions %}
+                                                <td class="text-end">
+                                                    <button class="btn btn-sm btn-outline-danger" 
+                                                            data-controller="confirm-delete"
+                                                            data-confirm-delete-message-value="Supprimer cette position ?"
+                                                            data-action="click->confirm-delete#delete"
+                                                            data-url="{{ path('position_delete', {id: position.id}) }}">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            {% endif %}
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th colspan="{{ canEditPositions ? 4 : 3 }}" class="text-end">Total:</th>
+                                        <th class="text-end">CHF {{ request.total|number_format(2, '.', '\'') }}</th>
+                                        {% if canEditPositions %}
+                                            <th></th>
+                                        {% endif %}
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="text-muted text-center py-4">Aucune position ajoutée</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <!-- Request Info -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Informations</h5>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-5">Statut:</dt>
+                        <dd class="col-sm-7">
+                            <span class="badge {{ request.statusClass }}">{{ request.statusLabel }}</span>
+                        </dd>
+                        
+                        <dt class="col-sm-5">Client:</dt>
+                        <dd class="col-sm-7">{{ request.customer.name }}</dd>
+                        
+                        <dt class="col-sm-5">Demandeur:</dt>
+                        <dd class="col-sm-7">{{ request.requestor.displayName }}</dd>
+                        
+                        <dt class="col-sm-5">Entreprise:</dt>
+                        <dd class="col-sm-7">{{ request.requestor.company.name }}</dd>
+                        
+                        <dt class="col-sm-5">Créé le:</dt>
+                        <dd class="col-sm-7">{{ request.createdAt|date('d/m/Y H:i') }}</dd>
+                        
+                        {% if request.validatedAt %}
+                            <dt class="col-sm-5">Validé le:</dt>
+                            <dd class="col-sm-7">{{ request.validatedAt|date('d/m/Y H:i') }}</dd>
+                        {% endif %}
+                    </dl>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Comments -->
+        <div class="col-md-8">
+            {% include 'request/_comments.html.twig' with {request: request} %}
+        </div>
+    </div>
+</div>
+
+<!-- Add Position Modal -->
+{% if canAddPosition %}
+    {% include 'request/_add_position_modal.html.twig' with {request: request, products: products} %}
+{% endif %}
+{% endblock %}

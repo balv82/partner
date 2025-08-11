@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:github.com)",
+      "Bash(mkdir:*)",
+      "Bash(composer:*)",
+      "Bash(rm:*)",
+      "Bash(mv:*)",
+      "Bash(find:*)",
+      "Bash(php:*)",
+      "Bash(docker compose exec:*)",
+      "Bash(where docker)"
+    ],
+    "deny": []
+  }
+}

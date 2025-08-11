@@ -1,0 +1,4 @@
+framework:
+    mailer:
+        dsn: '%env(resolve:MAILER_DSN)%'
+        #dsn:'smtp://bruno.ricardo.alves%40gmail.com:kzUaAOcnf9jVP3vY@smtp-relay.sendinblue.com:587'

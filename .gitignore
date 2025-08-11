@@ -1,0 +1,37 @@
+# Dependencies
+/node_modules/
+/vendor/
+
+# Symfony
+/var/
+/config/secrets/prod/
+/config/jwt/
+
+# Cache and logs
+/var/log/
+/var/cache/
+
+# Environment files
+/.env.local
+/.env.local.php
+/.env.*.local
+/.env.test.local
+
+# Build files
+/public/build/
+
+# IDE
+/.vscode/
+/.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database
+*.sqlite
+
+# Temporary files
+nul

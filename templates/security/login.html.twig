@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Log in!{% endblock %}
+
+{% block body %}
+<div class="row mt-5">
+    <div class="col">
+    </div>
+    <div class="col" style="max-width: 300px">
+        <div class="d-flex justify-content-center">
+            <img src="{{ asset('build/images/smlogo_normal.svg') }}" height="60">
+        </div>
+<form method="post" class="book shadow-md rounded mt-5">
+
+
+
+    <h3 class="mb-3 text-center">Connexion</h3>
+    <div class="input mt-2">
+    <label for="inputEmail">Email</label>
+    <input type="email" value="{{ last_username }}" name="email" id="inputEmail" class="form-control" autocomplete="email" required autofocus>
+    </div>
+    <div class="input mt-2">
+    <label for="inputPassword">Password</label>
+    <input type="password" name="password" id="inputPassword" class="form-control" autocomplete="current-password" required>
+    </div>
+    <div class="d-flex justify-content-center mt-4">
+    <div class="form-check form-switch">
+        <input class="form-check-input" type="checkbox" id="flexSwitchCheckChecked" checked name="_remember_me">
+        <label class="form-check-label" for="flexSwitchCheckChecked">Rester connecté</label>
+    </div>
+    </div>
+
+    <input type="hidden" name="_csrf_token"
+           value="{{ csrf_token('authenticate') }}"
+    >
+
+
+    <div class="text-center">
+    <button class="mt-4 btn btn-primary" type="submit">
+        Connexion
+    </button>
+        <p class="mt-5"><a href="{{ path('app_forgot_password_request') }}">Mot de passe oublié ?</a></p>
+    </div>
+    {% if error %}
+        <p class="text-danger text-sm-center mt-5">{{ error.messageKey|trans(error.messageData, 'security') }}</p>
+    {% endif %}
+</form>
+    </div>
+    <div class="col"></div>
+</div>
+{% endblock %}

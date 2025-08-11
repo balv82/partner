@@ -1,0 +1,60 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Requêtes!{% endblock %}
+
+{% block body %}
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-1"></div>
+            <div class="col-10">
+                <div class="row">
+                    <div class="col mb-2 mt-4">
+                        <a href="/requests/new" class="btn btn-primary" role="button" aria-disabled="true">Nouveau</a>
+                    </div>
+                </div>
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Ticket</th>
+                        <th scope="col">Client</th>
+                        <th scope="col">Statut</th>
+                        <th scope="col">Créé par</th>
+                        <th scope="col">Créé le</th>
+                        <th scope="col">Validé par</th>
+                        <th scope="col">Validé le</th>
+                        <th scope="col"></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for request in requests %}
+                    <tr>
+                        <td>{{ request.id }}</td>
+                        <td><code>{{ request.tnr }}</code></td>
+                        <td>{{ request.customer.name }}</td>
+                        <td>
+                            {% if request.status == 0 %}<span class="badge badge-pill bg-primary">Création</span>{% endif %}
+                            {% if request.status == 1 %}<span class="badge badge-pill bg-danger">Validation</span>{% endif %}
+                            {% if request.status == 2 %}<span class="badge badge-pill bg-success">Quote</span>{% endif %}
+                            {% if request.status == 3 %}<span class="badge badge-pill bg-danger">Created</span>{% endif %}
+                            {% if request.status == 4 %}<span class="badge badge-pill bg-danger">Created</span>{% endif %}
+                            {% if request.status == 5 %}<span class="badge badge-pill bg-danger">Created</span>{% endif %}
+                            {% if request.status == 6 %}<span class="badge badge-pill bg-danger">Created</span>{% endif %}
+                        </td>
+                        <td>{{ request.requestor.displayName }}</td>
+                        <td>{{ request.createdAt.format('Y-m-d H:i') }}</td>
+                        <td>{{ request.validator.displayName ?? 'N/A'}}</td>
+                        <td>{{ request.validatedAt.format('Y-m-d H:i') ?? 'Jamais' }}</td>
+                        <td>
+                            <a href="/requests/{{ request.id }}" class="btn btn-primary" role="button" aria-disabled="true"><i class="fe fe-pencil"></i></a>
+                        </td>
+                    </tr>
+                    {% endfor  %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-1"></div>
+        </div>
+    </div>
+{% endblock %}

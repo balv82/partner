@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Authentification 2FA{% endblock %}
+
+{% block body %}
+<div class="row mt-5">
+    <div class="col">
+    </div>
+    <div class="col" style="max-width: 300px">
+        <div class="d-flex justify-content-center">
+            <img src="{{ asset('build/images/smlogo_normal.svg') }}" height="60">
+        </div>
+<form method="post" class="book shadow-md rounded mt-5" action="{{ checkPathUrl ? checkPathUrl: path(checkPathRoute) }}" method="post">
+
+
+
+    <h3 class="mb-3 text-center">Authentication</h3>
+    <div class="input mt-2">
+    <label for="_auth_code">Code 2FA:</label>
+    <input type="text" pattern="[0-9]*" name="{{  authCodeParameterName }}" id="_auth_code" class="form-control" autocomplete="one-time-code" required autofocus>
+    </div>
+    {% if displayTrustedOption %}
+    <div class="d-flex justify-content-center mt-4">
+        <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" checked name="{{ trustedParameterName }}" id="_trusted">
+            <label class="form-check-label" for="_trusted">Ne plus me demander sur cet appareil pendant 30 jours</label>
+        </div>
+    </div>
+    {% endif %}
+    {% if isCsrfProtectionEnabled %}
+        <input type="hidden" name="{{ csrfParameterName }}" value="{{ csrf_token(csrfTokenId) }}">
+    {% endif %}
+
+    <div class="text-center">
+    <button class="mt-4 btn btn-primary" type="submit">
+        Connexion
+    </button>
+        <p class="mt-5"><a href="{{ path('app_logout') }}">Annuler ?</a></p>
+    </div>
+    {% if authenticationError %}
+        <p class="text-danger text-sm-center mt-5">{{ authenticationError|trans(authenticationErrorData, 'SchebTwoFactorBundle') }}</p>
+    {% endif %}
+
+</form>
+    </div>
+    <div class="col"></div>
+</div>
+{% endblock %}

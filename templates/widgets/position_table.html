@@ -1,0 +1,39 @@
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Positions</h5>
+        {% if request.positions|length > 0 %}
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Produit</th>
+                <th>Quantité</th>
+                <th>Prix unit.</th>
+                <th>Coût unit.</th>
+                <th>Prix total</th>
+                <th>Coût total</th>
+                <th>Gain</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for position in request.positions %}
+            <tr>
+                <td>1</td>
+                <td>{{ position.product.name }}</td>
+                <td>{{ position.amount }}</td>
+                <td>{{ position.product.price | format_currency('CHF') }}</td>
+                <td>{{ position.product.cost | format_currency('CHF') }}</td>
+                <td>{{ (position.product.price * position.amount) | format_currency('CHF')}}</td>
+                <td>{{ (position.product.cost * position.amount) | format_currency('CHF')}}</td>
+                <td>{{ (((position.product.price * position.amount)-(position.product.cost * position.amount) )) | gain | raw }}</td>
+                <td><button class="btn btn-danger btn-small"><span class="fe fe-trash"></span></button></td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="text-muted text-center"><small class="text-muted">Aucune position n'a pour l'instant été ajoutée</small></div>
+        {% endif %}
+    </div>
+</div>

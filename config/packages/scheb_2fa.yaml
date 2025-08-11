@@ -1,0 +1,18 @@
+# See the configuration reference at https://symfony.com/bundles/SchebTwoFactorBundle/6.x/configuration.html
+scheb_two_factor:
+    security_tokens:
+        - Symfony\Component\Security\Http\Authenticator\Token\PostAuthenticationToken
+    totp:
+        template: security/2fa.html.twig
+        enabled: true
+        server_name: Partner Portal
+        issuer: SecureMind Sàrl
+
+    trusted_device:
+        enabled: true
+        lifetime: 5184000
+        extend_lifetime: false
+        cookie_name: tested_device
+        cookie_secure: false
+        cookie_same_site: lax
+        cookie_path: /

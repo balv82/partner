@@ -1,0 +1,73 @@
+<?php
+
+namespace App\Repository;
+
+use App\Entity\ServiceRequest;
+use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\Persistence\ManagerRegistry;
+
+/**
+ * @extends ServiceEntityRepository<ServiceRequest>
+ *
+ * @method ServiceRequest|null find($id, $lockMode = null, $lockVersion = null)
+ * @method ServiceRequest|null findOneBy(array $criteria, array $orderBy = null)
+ * @method ServiceRequest[]    findAll()
+ * @method ServiceRequest[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
+ */
+class RequestRepository extends ServiceEntityRepository
+{
+    public function __construct(ManagerRegistry $registry)
+    {
+        parent::__construct($registry, ServiceRequest::class);
+    }
+
+    public function save(ServiceRequest $request)
+    {
+        $this->getEntityManager()->persist($request);
+        $this->getEntityManager()->flush();
+    }
+//    /**
+//     * @return Request[] Returns an array of Request objects
+//     */
+//    public function findByExampleField($value): array
+//    {
+//        return $this->createQueryBuilder('r')
+//            ->andWhere('r.exampleField = :val')
+//            ->setParameter('val', $value)
+//            ->orderBy('r.id', 'ASC')
+//            ->setMaxResults(10)
+//            ->getQuery()
+//            ->getResult()
+//        ;
+//    }
+
+//    public function findOneBySomeField($value): ?Request
+//    {
+//        return $this->createQueryBuilder('r')
+//            ->andWhere('r.exampleField = :val')
+//            ->setParameter('val', $value)
+//            ->getQuery()
+//            ->getOneOrNullResult()
+//        ;
+//    }
+    public function findAllByRequestor(\App\Entity\User $user)
+    {
+        return $this->createQueryBuilder('r')
+            ->where('r.requestor = :requestor')
+            ->setParameter('requestor', $user)
+            ->orderBy('r.id', 'ASC')
+            ->getQuery()
+            ->getResult()
+        ;
+    }
+
+    public function findAllCreated()
+    {
+        return $this->createQueryBuilder('r')
+            ->where('r.status >= 0')
+            ->orderBy('r.createdAt', 'DESC')
+            ->getQuery()
+            ->getResult()
+            ;
+    }
+}

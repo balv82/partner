@@ -1,0 +1,84 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello TestController!{% endblock %}
+
+{% block body %}
+
+    <div class="container">
+        <div class="row mb-4 mt-4">
+            <div class="col">
+                <h2>Demande <span class="text-danger">{{ request.tnr }}</span></h2>
+            </div>
+            <div class="col">
+                {{ form_start(command_form) }}
+                <div class="d-flex justify-content-end">
+                </div>
+                {{ form_end(command_form) }}
+            </div>
+        </div>
+        <div class="row mb-4">
+            <div class="col">
+                {% include 'widgets/position_table.html' %}
+            </div>
+        </div>
+        <div class="row mb-4">
+            <div class="col-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Nouvelle position</h5>
+                        {{ form(product_form) }}
+                    </div>
+                </div>
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Informations</h5>
+                        <table class="table table-borderless">
+                            <tbody>
+                                <tr>
+                                    <th scope="col">Titre</th>
+                                    <td>{{ request.title }}</td>
+                                </tr>
+                                <tr>
+                                    <th scope="col">Client</th>
+                                    <td>{{ request.customer.name }}</td>
+                                </tr>
+                                <tr>
+                                    <th scope="col">Statut</th>
+                                    <td>
+                                        {% if request.status == 0 %}<span class="badge badge-pill bg-primary">Création</span>{% endif %}
+                                        {% if request.status == 1 %}<span class="badge badge-pill bg-danger">Validation</span>{% endif %}
+                                        {% if request.status == 2 %}<span class="badge badge-pill bg-success">Quote</span>{% endif %}
+                                        {% if request.status == 3 %}<span class="badge badge-pill bg-danger">Created</span>{% endif %}
+                                        {% if request.status == 4 %}<span class="badge badge-pill bg-danger">Created</span>{% endif %}
+                                        {% if request.status == 5 %}<span class="badge badge-pill bg-danger">Created</span>{% endif %}
+                                        {% if request.status == 6 %}<span class="badge badge-pill bg-danger">Created</span>{% endif %}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th>Demandé par</th>
+                                    <td>{{ request.requestor.displayName }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Demandé le</th>
+                                    <td>{{ request.createdAt.format('Y-m-d H:i') ?? 'Jamais'}}</td>
+                                </tr>
+                                <tr>
+                                    <th>Validé par</th>
+                                    <td>{{ request.validator.displayName ?? 'N/A'}}</td>
+                                </tr>
+                                <tr>
+                                    <th>Valide lé</th>
+                                    <td>{{ request.validatedAt.format('Y-m-d H:i') ?? 'Jamais' }}</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                {% include 'widgets/comment_section.html' %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

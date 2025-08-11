@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Reset your password{% endblock %}
+
+{% block body %}
+<div class="row mt-5">
+    <div class="col">
+    </div>
+    <div class="col" style="max-width: 300px">
+        <div class="d-flex justify-content-center">
+            <img src="{{ asset('build/images/smlogo_normal.svg') }}" height="60">
+        </div>
+    {{ form_start(resetForm, {'attr': {'class': 'mt-5'}}) }}
+        <h3 class="mb-5 text-center">Réinitialiser votre mot de passe</h3>
+        {{ form_row(resetForm.plainPassword) }}
+        <div class="text-center m-3">
+        <button class="btn btn-primary">Réinitialiser</button>
+        </div>
+    {{ form_end(resetForm) }}
+    </div>
+    <div class="col"></div>
+</div>
+{% endblock %}

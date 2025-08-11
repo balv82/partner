@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Reset your password{% endblock %}
+
+{% block body %}
+<div class="row mt-5">
+    <div class="col">
+    </div>
+    <div class="col" style="max-width: 450px">
+        <div class="d-flex justify-content-center">
+            <img src="{{ asset('build/images/smlogo_normal.svg') }}" height="60">
+        </div>
+        {% for flash_error in app.flashes('reset_password_error') %}
+            <div class="alert alert-danger" role="alert">{{ flash_error }}</div>
+        {% endfor %}
+        {{ form_start(requestForm, {'attr': {'class': 'mt-5'}}) }}
+        <h3 class="mb-5 text-center">Réinitialiser votre mot de passe</h3>
+        {{ form_row(requestForm.email) }}
+        <div>
+            <small>
+                Entrez votre adresse e-mail, et nous vous enverrons un lien pour réinitialiser votre mot de passe.
+            </small>
+        </div>
+        <div class="text-center mt-5">
+            <button class="btn btn-primary">Envoyer</button>
+        </div>
+    {{ form_end(requestForm) }}
+    </div>
+
+    <div class="col"></div>
+</div>
+
+{% endblock %}
